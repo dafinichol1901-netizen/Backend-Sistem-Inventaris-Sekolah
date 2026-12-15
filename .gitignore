@@ -1,0 +1,15 @@
+﻿node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+*.log
+postman/Local-Development.postman_environment.json
+postman/environments/
+postman/collections/
+postman/documents/
+postman/flows/
+postman/globals/
+postman/mocks/
+postman/specs/
+.postman/
