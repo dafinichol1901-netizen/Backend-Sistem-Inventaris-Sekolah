@@ -10,7 +10,6 @@ const returnRoutes = require('./routes/returnRoutes');
 const loanRoutes = require('./routes/loanRoutes');
 const externalRoutes = require('./routes/externalRoutes');
 const activityLogRoutes = require('./routes/activityLogRoutes');
-const swaggerUi = require('swagger-ui-express');
 const openApiSpec = require('./config/openapiSpec');
 
 const app = express();
@@ -32,10 +31,35 @@ app.use('/api/returns', returnRoutes);
 app.use('/api/external', externalRoutes);
 app.use('/api/activity-logs', activityLogRoutes);
 app.get('/api-docs.json', (_req, res) => res.json(openApiSpec));
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openApiSpec, {
-  customSiteTitle: 'Sistem Inventaris Sekolah API',
-  swaggerOptions: { docExpansion: 'list', filter: true },
-}));
+app.get('/api-docs', (_req, res) => {
+  res.type('html').send(`<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sistem Inventaris Sekolah API</title>
+    <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.36.0/swagger-ui.css" />
+  </head>
+  <body>
+    <div id="swagger-ui"></div>
+    <script src="https://unpkg.com/swagger-ui-dist@5.36.0/swagger-ui-bundle.js"></script>
+    <script src="https://unpkg.com/swagger-ui-dist@5.36.0/swagger-ui-standalone-preset.js"></script>
+    <script>
+      window.onload = () => {
+        window.ui = SwaggerUIBundle({
+          url: '/api-docs.json',
+          dom_id: '#swagger-ui',
+          deepLinking: true,
+          filter: true,
+          docExpansion: 'list',
+          presets: [SwaggerUIBundle.presets.apis, SwaggerUIStandalonePreset],
+          layout: 'StandaloneLayout',
+        });
+      };
+    </script>
+  </body>
+</html>`);
+});
 app.use(notFound);
 app.use(errorHandler);
 
