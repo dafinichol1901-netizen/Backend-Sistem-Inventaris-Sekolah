@@ -11,7 +11,7 @@ const openApiSpec = {
       'Dokumentasi ini mengikuti route yang saat ini aktif. Endpoint profil (/api/auth/me) belum tersedia pada aplikasi.',
     ].join('\n'),
   },
-  servers: [{ url: 'http://localhost:3000', description: 'Server lokal' }],
+  servers: [{ url: '/', description: 'Host API yang sedang dibuka' }],
   tags: [
     { name: 'Auth', description: 'Registrasi dan login pengguna.' },
     { name: 'Categories', description: 'Manajemen kategori barang. Semua endpoint kategori memerlukan role admin.' },

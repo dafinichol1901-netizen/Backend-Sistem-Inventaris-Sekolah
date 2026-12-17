@@ -2,6 +2,7 @@ const express = require('express');
 const logger = require('./middleware/logger');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
+const connectDatabase = require('./config/database');
 const authRoutes = require('./routes/authRoutes');
 const itemRoutes = require('./routes/itemRoutes');
 const categoryRoutes = require('./routes/categoryRoutes');
@@ -16,6 +17,13 @@ const app = express();
 
 app.use(logger);
 app.use(express.json());
+app.use((req, res, next) => {
+  if (req.path === '/api-docs.json' || req.path === '/api-docs' || req.path.startsWith('/api-docs/')) {
+    return next();
+  }
+
+  connectDatabase().then(() => next()).catch(next);
+});
 app.use('/api/auth', authRoutes);
 app.use('/api/items', itemRoutes);
 app.use('/api/categories', categoryRoutes);
